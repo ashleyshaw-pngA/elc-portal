@@ -1,7 +1,7 @@
 {
   "name": "ELC Studio Portal",
   "short_name": "ELC Portal",
-  "start_url": "./",
+"start_url": "/elc-portal/",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#111215",
