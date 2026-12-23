@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ELC Portal</title>
+
+  <!-- iPhone / iPad Home Screen Logo -->
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ELC Portal">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Android / Chrome Home Screen Logo & Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="theme-color" content="#111215">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: #f8fafc; color: #0f172a;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 380px; background: #ffffff;
+      border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 28px 24px; text-align: center;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+    }
+    .logo {
+      width: 92px; height: 92px; border-radius: 22px;
+      object-fit: cover; border: 1px solid #e2e8f0; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { font-size: 13px; color: #64748b; margin: 0 0 20px; }
+    .btn {
+      display: block; width: 100%; padding: 13px 16px;
+      background: #111215; color: #ffffff; text-decoration: none;
+      border-radius: 11px; font-size: 14.5px; font-weight: 700;
+    }
+    .steps {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+      text-align: left; font-size: 12.5px; color: #475569; line-height: 1.55;
+    }
+    .steps b { color: #0f172a; }
+  </style>
+
+  <script>
+    var PORTAL_URL = 'PASTE_YOUR_WEB_APP_EXEC_URL_HERE';
+
+    // If opened from the Home Screen icon, jump straight into the live Portal!
+    var isHomeScreen = window.navigator.standalone === true ||
+                       window.matchMedia('(display-mode: standalone)').matches;
+    if (isHomeScreen) {
+      window.location.replace(PORTAL_URL);
+    }
+  </script>
+</head>
+<body>
+  <div class="card">
+    <img src="logo.png" alt="ELC Logo" class="logo">
+    <h1>ELC Studio Portal</h1>
+    <p class="sub">2027/28 Staff &amp; Instructor Hub</p>
+    <a id="launchBtn" class="btn" href="#">Open ELC Portal &rarr;</a>
+
+    <div class="steps">
+      <div><b>Add ELC Icon to Home Screen:</b></div>
+      <div>• <b>iPhone / iPad (Safari):</b> Tap the Share button ➔ <b>Add to Home Screen</b>.</div>
+      <div>• <b>Android (Chrome):</b> Tap the 3 dots <b>⋮</b> ➔ <b>Add to Home screen</b> / <b>Install app</b>.</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('launchBtn').href = PORTAL_URL;
+  </script>
+</body>
+</html>
